@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200">
+  <g stroke="#5a3a22" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
+    <!-- pés -->
+    <ellipse cx="62" cy="164" rx="20" ry="8" fill="#c99a68"/>
+    <ellipse cx="118" cy="166" rx="20" ry="8" fill="#c99a68"/>
+    <!-- corpo -->
+    <ellipse cx="112" cy="122" rx="62" ry="40" fill="#c99a68"/>
+    <!-- tracinhos na lateral -->
+    <path d="M172 116 l9 -3 M170 130 l9 3" fill="none" stroke-width="3.5"/>
+    <!-- cabeça -->
+    <ellipse cx="70" cy="100" rx="42" ry="33" fill="#c99a68"/>
+    <!-- focinho -->
+    <ellipse cx="33" cy="101" rx="9" ry="6.5" fill="#4a2a1a" stroke="none"/>
+    <!-- orelha -->
+    <ellipse cx="108" cy="80" rx="11" ry="10" fill="#c99a68"/>
+    <!-- olho -->
+    <ellipse id="olho" cx="62" cy="89" rx="4" ry="6" fill="#4a2a1a" stroke="none"/>
+    <!-- bochecha -->
+    <circle cx="80" cy="110" r="8" fill="#f4a6b8" stroke="none"/>
+    <!-- sorriso -->
+    <path d="M44 113 Q54 123 66 113" fill="none" stroke-width="3.5"/>
+    <!-- laranja -->
+    <circle cx="84" cy="58" r="14" fill="#ff9a2e" stroke-width="4"/>
+    <path d="M84 45 Q86 33 100 34 Q98 46 84 45Z" fill="#5aa04a" stroke="#3d6b30" stroke-width="2.5"/>
+  </g>
+</svg>

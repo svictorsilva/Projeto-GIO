@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#ff7eb3">
+  <title>Gio</title>
+  <link rel="manifest" href="manifest.json">
+    <link rel="icon" href="icon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-title" content="Gio">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="abertura">
+  <div class="abertura-circulo">
+    <svg class="abertura-capivara" viewBox="0 0 200 200">
+      <g stroke="#5a3a22" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
+        <ellipse cx="62" cy="164" rx="20" ry="8" fill="#c99a68"/>
+        <ellipse cx="118" cy="166" rx="20" ry="8" fill="#c99a68"/>
+        <ellipse cx="112" cy="122" rx="62" ry="40" fill="#c99a68"/>
+        <path d="M172 116 l9 -3 M170 130 l9 3" fill="none" stroke-width="3.5"/>
+        <ellipse cx="70" cy="100" rx="42" ry="33" fill="#c99a68"/>
+        <ellipse cx="33" cy="101" rx="9" ry="6.5" fill="#4a2a1a" stroke="none"/>
+        <ellipse cx="108" cy="80" rx="11" ry="10" fill="#c99a68"/>
+        <ellipse class="olho" cx="62" cy="89" rx="4" ry="6" fill="#4a2a1a" stroke="none"/>
+        <circle cx="80" cy="110" r="8" fill="#f4a6b8" stroke="none"/>
+        <path class="sorriso" pathLength="1" d="M44 113 Q54 123 66 113" fill="none" stroke-width="3.5"/>
+        <circle cx="84" cy="58" r="14" fill="#ff9a2e" stroke-width="4"/>
+        <path d="M84 45 Q86 33 100 34 Q98 46 84 45Z" fill="#5aa04a" stroke="#3d6b30" stroke-width="2.5"/>
+      </g>
+    </svg>
+  </div>
+    <div class="abertura-marca">
+    <span>G</span>
+    <span class="letra-i">
+      <span class="haste"></span>
+      <svg class="coracao" viewBox="0 0 24 24"><path d="M12 21s-8-5.5-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.5-8 11-8 11z"/></svg>
+    </span>
+    <span>o</span>
+  </div>
+</div>
+
+  <!-- TELAS -->
+  <main>
+
+    <section id="inicio" class="tela ativa">
+  <header class="topo">
+    <h1>Oi, Giovana</h1>
+    <p id="data-hoje"></p>
+  </header>
+
+  <div class="cartao">
+    <h2>Hoje</h2>
+    <div id="inicio-hoje"></div>
+  </div>
+
+  <div class="cartao cartao-proximo">
+    <div>
+      <small>Próximo compromisso</small>
+      <strong id="proximo-titulo"></strong>
+    </div>
+    <span class="hora" id="proximo-hora" hidden></span>
+  </div>
+
+  <div class="atalhos">
+    <button class="atalho atalho-roxo" data-ir="quadros">
+      <strong>Quadros</strong>
+      <span id="atalho-quadros"></span>
+    </button>
+    <button class="atalho atalho-rosa" data-ir="jogo">
+      <strong>Jogo</strong>
+      <span>Hora do intervalo</span>
+    </button>
+  </div>
+</section>
+
+    <section id="agenda" class="tela">
+  <header class="topo topo-agenda">
+    <button id="mes-anterior" class="seta" aria-label="Mês anterior">‹</button>
+    <h1 id="titulo-mes"></h1>
+    <button id="mes-seguinte" class="seta" aria-label="Próximo mês">›</button>
+  </header>
+
+  <div class="cartao">
+    <div class="calendario" id="calendario"></div>
+  </div>
+
+  <h3 class="titulo-dia" id="titulo-dia"></h3>
+  <div id="lista-compromissos"></div>
+
+  <form class="cartao" id="form-compromisso">
+    <h2>Novo compromisso</h2>
+    <p class="dica" id="dica-form"></p>
+    <input type="text" id="comp-titulo" placeholder="O que você vai fazer?" maxlength="60" required>
+    <input type="time" id="comp-hora" required>
+    <button type="submit" class="botao">Adicionar</button>
+  </form>
+</section>
+
+    <section id="quadros" class="tela">
+  <header class="topo">
+    <h1>Quadros</h1>
+    <p>Estudos do semestre</p>
+  </header>
+
+  <div class="colunas" id="colunas"></div>
+
+  <form class="cartao" id="form-card">
+    <h2>Novo card</h2>
+    <input type="text" id="card-texto" placeholder="O que precisa ser feito?" maxlength="60" required>
+    <div class="linha-form">
+      <select id="card-coluna"></select>
+      <select id="card-categoria"></select>
+    </div>
+    <button type="submit" class="botao">Adicionar</button>
+  </form>
+</section>
+
+    <section id="rotina" class="tela">
+  <header class="topo"><h1>Minha rotina</h1></header>
+
+  <div class="categorias" id="filtros"></div>
+
+  <div id="lista-rotina"></div>
+
+  <form class="cartao" id="form-tarefa">
+    <h2>Nova tarefa</h2>
+    <input type="text" id="nova-texto" placeholder="O que você quer fazer?" maxlength="60" required>
+    <div class="linha-form">
+      <select id="nova-grupo"></select>
+      <select id="nova-categoria"></select>
+    </div>
+    <button type="submit" class="botao">Adicionar</button>
+  </form>
+</section>
+
+    <section id="jogo" class="tela">
+  <header class="topo">
+    <h1>Jogo da memória</h1>
+    <p>Encontre os pares</p>
+  </header>
+
+  <div class="placar">
+    <div class="placar-item">
+      <small>Jogadas</small>
+      <strong id="jogadas">0</strong>
+    </div>
+    <div class="placar-item">
+      <small>Pares</small>
+      <strong id="pares">0/8</strong>
+    </div>
+  </div>
+
+  <div class="tabuleiro" id="tabuleiro"></div>
+
+  <p class="msg-jogo" id="msg-jogo"></p>
+  <button class="botao" id="novo-jogo">Novo jogo</button>
+</section>
+
+  </main>
+
+  <!-- MENU DE BAIXO -->
+  <nav class="menu">
+    <button data-tela="inicio" class="ativo">
+      <svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg>
+      <span>Início</span>
+    </button>
+    <button data-tela="agenda">
+      <svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>
+      <span>Agenda</span>
+    </button>
+    <button data-tela="quadros">
+      <svg viewBox="0 0 24 24"><rect x="4" y="3" width="6" height="18" rx="1"/><rect x="14" y="3" width="6" height="12" rx="1"/></svg>
+      <span>Quadros</span>
+    </button>
+    <button data-tela="rotina">
+      <svg viewBox="0 0 24 24"><path d="M4 12l5 5L20 6"/></svg>
+      <span>Rotina</span>
+    </button>
+    <button data-tela="jogo">
+      <svg viewBox="0 0 24 24"><path d="M12 21s-8-5.5-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.5-8 11-8 11z"/></svg>
+      <span>Jogo</span>
+    </button>
+  </nav>
+
+  <script src="app.js"></script>
+</body>
+</html>

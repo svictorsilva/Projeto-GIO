@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Gerar ícones</title>
+  <style>
+    body { font-family: sans-serif; padding: 24px; }
+    .item { margin-bottom: 20px; }
+    img { display: block; width: 120px; margin-bottom: 8px; }
+    a { font-weight: bold; }
+  </style>
+</head>
+<body>
+  <h1>Ícones do Gio</h1>
+  <p>Baixe os três e guarde na pasta <b>gio/icons</b>.</p>
+  <div id="saida"></div>
+
+  <script>
+    const tamanhos = [
+      { nome: 'icon-192.png', t: 192 },
+      { nome: 'icon-512.png', t: 512 },
+      { nome: 'apple-touch-icon.png', t: 180 }
+    ];
+
+    const origem = new Image();
+    origem.onload = () => {
+      tamanhos.forEach(({ nome, t }) => {
+        const canvas = document.createElement('canvas');
+        canvas.width = t;
+        canvas.height = t;
+        canvas.getContext('2d').drawImage(origem, 0, 0, t, t);
+
+        const url = canvas.toDataURL('image/png');
+        const div = document.createElement('div');
+        div.className = 'item';
+        div.innerHTML = `<img src="${url}"><a href="${url}" download="${nome}">Baixar ${nome}</a>`;
+        document.getElementById('saida').appendChild(div);
+      });
+    };
+    origem.src = 'icon.svg';
+  </script>
+</body>
+</html>
